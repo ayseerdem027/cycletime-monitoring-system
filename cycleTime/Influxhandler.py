@@ -34,16 +34,16 @@ def PostOPCUAdata2(name, value, tags=None, tags2=None, tags3=None):
             point = point.tag(key, tag_value)
 
     if tags2:
-        for key, value in tags2.items():
-            point = point.tag(key, value)
+        for key, tag_value in tags2.items():
+            point = point.tag(key, tag_value)
 
     if tags3:
-        for key, value in tags3.items():
-            point = point.tag(key, value)
+        for key, tag_value in tags3.items():
+            point = point.tag(key, tag_value)
 
     try:
         write_api.write(bucket=BUCKET, record=point)
         return name, value
     except Exception as e:
-        logging.error("Error:", e)
+        logging.error("Error writing to InfluxDB: %s", e)
         return None, None
